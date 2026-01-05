@@ -1,0 +1,51 @@
+﻿@model List<DAL.Models.Employee>
+
+@{
+    ViewData["Title"] = "GetEmployeeList";
+}
+<style>
+    .head{
+        background:linear-gradient(123deg,lightblue,lightgreen);
+        padding:50px;
+    }
+
+    .tBody {
+        background: linear-gradient(123deg,lightgreen,lightblue);
+        padding:50px;
+    }
+
+</style>
+<h1>Employee List</h1>
+
+
+<table border="1">
+    <thead class="head">
+        <tr>
+            <th colspan="3">EId</th>
+            <th colspan="3">EName</th>
+            <th colspan="3">Email</th>
+            <th colspan="3">Actions</th>
+        </tr>
+    </thead>
+    <tbody class="tBody">
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td colspan="3">@item.EId</td>
+                <td colspan="3">@item.Name</td>
+                <td colspan="3">@item.Email</td>
+                <td colspan="3">
+                    <a class="btn btn-primary" asp-action="GetEmployeeById" asp-route-id="@item.EId">Details</a>
+                    |
+                    <a class="btn btn-primary" asp-action="UpdateEmployee" asp-route-id="@item.EId">Update</a>
+                    |
+                    <a class="btn btn-danger" asp-action="DeleteEmployee" asp-route-id="@item.EId">Delete</a>
+
+                </td>
+            </tr>
+        }
+        </tbody>
+        
+</table>
+
+<a asp-action="AddEmp" class="btn btn-primary">Add Employee</a>

@@ -1,0 +1,25 @@
+﻿@model DAL.Models.Employee
+
+@{
+    ViewData["Title"] = "Employee Details";
+}
+
+<h2>Employee Details</h2>
+
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">EmpId</dt>
+    <dd class="col-sm-9">@Model.EId</dd>
+
+    <dt class="col-sm-3">Name</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">@Model.Email</dd>
+
+</dl>
+@* 
+<a asp-action="UpdateEmployee" asp-route-id="@Model.EId" class="btn btn-primary">Edit</a>
+<a asp-action="GetEmployeeList" class="btn btn-secondary">Back to List</a> *@
+

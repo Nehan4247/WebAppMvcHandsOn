@@ -1,0 +1,31 @@
+﻿
+@{
+    ViewData["Title"] = "GetData";
+}
+
+<h1>GetData</h1>
+
+
+<table border="1">
+    <thead class="head">
+        <tr>
+            <th >Id</th>
+            <th >Name</th>
+
+        </tr>
+    </thead>
+    <tbody class="tBody">
+        @foreach (var item in ViewBag.res)
+        {
+            <tr>
+                <td >
+                    @item.Id
+                </td>
+                <td>
+                    @item.Name
+                </td>               
+            </tr>
+        }
+    </tbody>
+
+</table>
